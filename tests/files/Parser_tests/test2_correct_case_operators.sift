@@ -1,0 +1,16 @@
+# Test 2: mixed-case keywords, decimals and all operators
+ANALYSIS Mixed
+  Load Students From "students.csv" With (Name Text, Score Number, Hours Number)
+  LET ratio = 78.4 / 2 + 3 * (10 - 4)
+  Keep students WHERE score != 40.5
+  keep students where hours == 8
+  KEEP students Where score < 100
+  Keep students where hours > 2
+  keep students where score >= 10
+  IF ratio <= 100 THEN
+    SHOW "Ratio: " + ratio
+  OTHERWISE
+    show "Too high"
+  DONE
+  Sort Students By Hours Asc
+END

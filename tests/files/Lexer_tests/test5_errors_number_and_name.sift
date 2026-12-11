@@ -1,0 +1,8 @@
+# Test 5: malformed numbers and long names
+analysis Broken2
+  load sales from "sales.csv" with (city text, amount number)
+  let price = 3.4.5
+  let count2 = 12abc
+  let averyveryverylongname = 7
+  let big = 12345678901
+end

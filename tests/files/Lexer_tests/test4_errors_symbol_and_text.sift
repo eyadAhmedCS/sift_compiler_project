@@ -1,0 +1,7 @@
+# Test 4: unknown symbols and unclosed text
+analysis Broken
+  load sales from "sales.csv" with (city text, amount number)
+  let total = amount $ 2
+  show "Total: + total
+  keep sales where amount @ 100
+end

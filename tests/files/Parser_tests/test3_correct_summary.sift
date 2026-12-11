@@ -1,0 +1,13 @@
+# Class summary with a bonus
+analysis Summary
+  load students from "students.csv" with (name text, score number, hours number)
+  let total = sum(students.score)
+  let n = count(students)
+  let avg = total / n
+  avg = avg + 5
+  keep students where hours >= 8
+  if avg >= 70 then
+    show "Average with bonus: " + avg
+  done
+  show students
+end

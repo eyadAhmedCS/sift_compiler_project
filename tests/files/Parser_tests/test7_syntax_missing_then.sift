@@ -1,0 +1,8 @@
+# Test 7: if without then
+analysis Broken
+  load students from "students.csv" with (name text, score number)
+  let avg = mean(students.score)
+  if avg > 80
+    show "Great class!"
+  done
+end
