@@ -1,0 +1,16 @@
+# Sales summary with a line chart
+analysis Sales
+  load sales from "sales.csv" with (city text, amount number, units number)
+  let best = max(sales.amount)
+  let worst = min(sales.amount)
+  let total = sum(sales.amount)
+  let rows = count(sales)
+  show "Total sales: " + total + " in " + rows + " cities"
+  show "Best city sale: " + best + ", smallest: " + worst
+  let average = total / rows
+  show "Average per city: " + average
+  keep sales where amount > 400
+  sort sales by amount asc
+  show sales
+  plot line sales amount by city
+end

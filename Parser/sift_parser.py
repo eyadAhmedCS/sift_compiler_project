@@ -75,7 +75,7 @@ def parse(tokens):
     symbols = to_parser_tokens(tokens)
     pos = 0
     stack = [0]          # state, symbol, state, symbol, ..., state
-    nodes = []           # a tree node (name, children) for every symbol on the stack
+    nodes = []           # a tree node (name, children, text, line) for every symbol on the stack
     trace = []
 
     while True:
@@ -100,7 +100,7 @@ def parse(tokens):
         if action[0] == "s":                                 # shift
             trace.append((step, stack_text, input_text, action))
             stack += [symbol, int(action[1:])]
-            nodes.append((f"{symbol} ({text})", []))
+            nodes.append((symbol, [], text, line))
             pos += 1
 
         else:                                                # reduce
@@ -113,16 +113,18 @@ def parse(tokens):
             del stack[len(stack) - 2 * n:]
 
             if n == 0:
-                children = [("ε", [])]
+                children = [("ε", [], None, line)]
             stack += [left, GOTO[(stack[-1], left)]]
-            nodes.append((left, children))
+            nodes.append((left, children, None, children[0][3]))
 
 
 # use some help from claude
 def tree_to_text(node, prefix="", is_last=True, is_root=True):
-    name, children = node
+    name, children, text, _ = node
     if children:                                  # it has children: a rule that was reduced
         name = "<" + name + ">"
+    elif text is not None:                        # a token: show its text next to its type
+        name = f"{name} ({text})"
 
     if is_root:
         line, child_prefix = name, ""

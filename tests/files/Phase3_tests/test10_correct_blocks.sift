@@ -1,0 +1,18 @@
+# Block scopes: a let inside if / otherwise lives only until done
+analysis Blocks
+  load students from "students.csv" with (name text, score number, hours number)
+  let limit = 60
+  let label = "unknown"
+  if limit > 50 then
+    let label = "limit is high"
+    show label
+  otherwise
+    let label = "limit is low"
+    show label
+  done
+  show label
+  label = "checked"
+  show label + " (limit " + limit + ")"
+  keep students where name == "Huda"
+  show students
+end

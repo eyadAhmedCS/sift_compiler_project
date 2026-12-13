@@ -1,0 +1,13 @@
+analysis Scopes
+  load students from "students.csv" with (name text, score number, hours number)
+  let limit = 60
+  let limit = 70
+  if limit > 50 then
+    let note = "high"
+  done
+  show note
+  limit = "text now"
+  let x = name - 1
+  keep students where score == "high"
+  plot bar students name by score
+end
